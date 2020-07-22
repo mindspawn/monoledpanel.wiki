@@ -6,7 +6,7 @@ Found someone selling an old LED grid panel (32 x 120 = 3,840 LEDs) for around $
 # Early Investigation
 My first attempt was to try to determine if I could get the control board working. After taking it apart I was really surprised to see that it contained an entire i386 CPU along with a PLD device. If I could get this board to work the process may have been simple. However it used non-standard power connectors and a bunch of interface cables that seemed extremely proprietary.
 
-<img src="../images/20200705_145132.jpg" width="150">
+<img src="images/20200705_145132.jpg" width="150">
 
 Realizing that it was too much effort to work with a legacy i386 I decided to try to get it to work with an Arduino first and then porting it to a Linux kernel driver for the Raspberry Pi.
 
@@ -21,7 +21,7 @@ Taking the panel apart revealed some very interesting 90s TTL discrete component
 
 From this parts list it was pretty obvious what was going on. The 4-16 line decoder was for row addressing and the shift registers were for column addressing. With the data sheet and a multi-meter it was not too much effort to trace the lines and determine the pinouts for the connectors on the panels.
 
-<img src="../images/20200706_231554.jpg" width="300">
+<img src="images/20200706_231554.jpg" width="300">
 
 The pinouts were:
 * 1,2,3,4: inputs to the 4-16 line decoder
@@ -35,9 +35,9 @@ With this information it was not too much effort to write some Arduino firmware 
 
 Was quite satisfying replacing an entire i386 control board with an Arduino :)
 
-<img src="../images/20200705_145731.jpg" width="300">
+<img src="images/20200705_145731.jpg" width="300">
 
-<img src="../images/20200706_231122.jpg" width="300">
+<img src="images/20200706_231122.jpg" width="300">
 
 # Source Code
 Since the Arduino code was mainly a proof of concept it is very messy and hopefully I find time to pretty up the next phase of porting this to a Linux kernel driver.
